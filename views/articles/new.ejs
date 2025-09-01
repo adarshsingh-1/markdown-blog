@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <title>Create New Article - Blog</title>
+    <style>
+      .create-header {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 3rem;
+      }
+      .form-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        padding: 2.5rem;
+        margin-bottom: 3rem;
+      }
+      .form-label {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.75rem;
+      }
+      .form-control,
+      .form-control:focus {
+        border-radius: 8px;
+        border: 2px solid #e5e7eb;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+      }
+      .form-control:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+      }
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .markdown-textarea {
+        min-height: 300px;
+        font-family: inherit !important;
+        font-size: 1rem !important;
+      }
+      .btn-action {
+        padding: 0.75rem 2rem;
+        margin: 0 0.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        border: none;
+      }
+      .btn-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      .btn-create {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+      }
+      .btn-create:hover {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        color: white;
+      }
+      .btn-cancel {
+        background: #6b7280;
+        color: white;
+      }
+      .btn-cancel:hover {
+        background: #4b5563;
+        color: white;
+      }
+      .form-group {
+        margin-bottom: 2rem;
+      }
+      .icon-input {
+        position: relative;
+      }
+      .icon-input i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        z-index: 10;
+      }
+      .icon-input .form-control {
+        padding-left: 3rem;
+      }
+      .icon-input .form-control::placeholder {
+        padding-left: 0;
+      }
+      .progress-indicator {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 2rem;
+      }
+      .progress-step {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        margin: 0 0.25rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .progress-step.active {
+        background: #10b981;
+        color: white;
+      }
+      .progress-step.inactive {
+        background: #e5e7eb;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body class="bg-light">
+    <div class="create-header">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-5 fw-bold mb-3">
+              <i class="fas fa-plus-circle me-3"></i>Create New Article
+            </h1>
+            <p class="lead mb-0">
+              Share your thoughts and ideas with the world
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container pb-5">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+
+          <div class="form-container">
+            <form action="/articles" method="POST" id="articleForm">
+              <div class="form-group">
+                <label for="title" class="form-label">
+                  <i class="fas fa-heading me-2"></i>Article Title *
+                </label>
+                <div class="icon-input">
+                  <i class="fas fa-font"></i>
+                  <input
+                    required
+                    type="text"
+                    name="title"
+                    id="title"
+                    class="form-control"
+                    value="<%= article.title %>"
+                    placeholder="Enter an e≠≠ngaging title for your article..."
+                    maxlength="100"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="description" class="form-label">
+                  <i class="fas fa-align-left me-2"></i>Article Description *
+                </label>
+                <textarea
+                  required
+                  name="description"
+                  id="description"
+                  class="form-control"
+                  placeholder="Write a brief summary that captures the essence of your article..."
+                  maxlength="300"
+                ><%= article.description %></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="markdown" class="form-label">
+                  <i class="fab fa-markdown me-2"></i>Article Content (Markdown) *
+                </label>
+                <textarea
+                  required
+                  name="markdown"
+                  id="markdown"
+                  class="form-control markdown-textarea"
+                  placeholder="Write your article content using Markdown..."
+                ><%= article.markdown %></textarea>
+              </div>
+
+              <div class="d-flex flex-wrap justify-content-center gap-3 pt-3 border-top">
+                <a href="/" class="btn btn-cancel btn-action">
+                  <i class="fas fa-times me-2"></i>Cancel
+                </a>
+                <button type="submit" class="btn btn-create btn-action">
+                  <i class="fas fa-plus me-2"></i>Create Article
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+
+    <script>
+      const descriptionField = document.getElementById("description");
+      const titleField = document.getElementById("title");
+
+      function saveDraft() {
+        const draft = {
+          title: titleField.value,
+          description: descriptionField.value,
+          markdown: document.getElementById("markdown").value,
+          timestamp: new Date().toISOString(),
+        };
+        localStorage.setItem("new-article-draft", JSON.stringify(draft));
+      }
+
+      setInterval(saveDraft, 30000);
+      [
+        titleField,
+        descriptionField,
+        document.getElementById("markdown"),
+      ].forEach((input) => {
+        input.addEventListener("input", () => {
+          clearTimeout(window.saveTimeout);
+          window.saveTimeout = setTimeout(saveDraft, 2000);
+        });
+      });
+
+      document.getElementById("articleForm").addEventListener("submit", () => {
+        localStorage.removeItem("new-article-draft");
+      });
+
+      document
+        .getElementById("articleForm")
+        .addEventListener("submit", function (e) {
+          const title = titleField.value.trim();
+          const description = descriptionField.value.trim();
+          const markdown = document.getElementById("markdown").value.trim();
+
+          if (!title || !description || !markdown) {
+            e.preventDefault();
+            alert("Please fill in all required fields.");
+            return false;
+          }
+
+        });
+    </script>
+  </body>
+</html>
